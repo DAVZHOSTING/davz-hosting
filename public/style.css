@@ -1,0 +1,238 @@
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#020617;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* CONTAINER */
+.container{
+  width:90%;
+  max-width:320px;
+  text-align:center;
+.container{
+  width:95%;
+  max-width:320px;
+  margin:auto;
+}
+
+.card{
+  font-size:13px;
+  padding:10px;
+}
+
+h2{
+  font-size:18px;
+}
+
+h3{
+  font-size:14px;
+}
+
+.btn{
+  padding:10px;
+  font-size:13px;
+}
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:none;
+  background:#1e293b;
+  color:white;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#9333ea,#6366f1);
+  color:white;
+  margin-top:10px;
+  transition:0.3s;
+}
+.btn:hover{
+  transform:scale(1.05);
+.card{
+  background:#1e293b;
+  padding:12px;
+  margin:8px 0;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.2s;
+  pointer-events:auto;
+}
+
+.card:active{
+  transform:scale(0.95);
+  background:#334155;
+}
+}
+
+/* LINK */
+.link{
+  margin-top:10px;
+}
+.link span{
+  color:#60a5fa;
+  cursor:pointer;
+}
+
+/* LOADING */
+#loading{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#020617;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.loader-box{
+  text-align:center;
+}
+
+/* NOTIF */
+.notif{
+  position:fixed;
+  bottom:20px;
+  background:#22c55e;
+  padding:10px 20px;
+  border-radius:10px;
+  display:none;
+}
+
+/* ANIMASI */
+.fade-in{
+  animation:fade 1s;
+}
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1;}
+}
+/* GRID 3 KOTAK */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+/* CARD */
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+  transform:scale(1.05);
+  background:#334155;
+}
+
+/* VIP WARNA */
+.vip{
+  background:linear-gradient(45deg,#9333ea,#6366f1);
+}
+
+/* FULL WIDTH */
+.full{
+  grid-column:1/3;
+  background:#0ea5e9;
+}
+.pending{color:yellow;}
+.done{color:lime;}
+.cancel{color:red;}
+
+.card{
+  background:#1e293b;
+  padding:15px;
+  margin:10px 0;
+  border-radius:12px;
+}
+/* LOADING FULL */
+#loading{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#020617;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+/* LINGKARAN */
+.circle{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  border:6px solid #1e293b;
+  border-top:6px solid #9333ea;
+  animation:spin 1s linear infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* TEXT DI DALAM */
+.inner{
+  position:absolute;
+  color:white;
+  font-size:18px;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+body{
+  padding:10px;
+}
+
+.container{
+  max-width:350px;
+  margin:auto;
+}
+
+.card{
+  font-size:14px;
+  padding:12px;
+}
+
+h2{
+  font-size:20px;
+}
+
+h3{
+  font-size:16px;
+}
+.container{
+  width:95%;
+  max-width:300px;
+  margin:auto;
+}
+
+.card{
+  font-size:13px;
+  padding:10px;
+}
+
+.btn{
+  font-size:13px;
+  padding:10px;
+}

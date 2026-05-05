@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>ADMIN PANEL</h2>
+
+<div id="data"></div>
+
+</div>
+
+<script>
+function load(){
+fetch("/orders")
+.then(r=>r.json())
+.then(d=>{
+let html="";
+d.forEach(o=>{
+html+=`
+<div class="card">
+<p>${o.email}</p>
+<p>${o.layanan}</p>
+<p>Rp ${o.harga}</p>
+<p>PAYMENT: ${o.payment}</p>
+<p>Status: ${o.status}</p>
+
+<button class="btn" onclick="update('${o.email}','done')">ACCEPT</button>
+<button class="btn" onclick="update('${o.email}','cancel')">CANCEL</button>
+</div>
+`;
+});
+data.innerHTML=html;
+});
+}
+
+function update(email,status){
+fetch("/update",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({email,status})
+}).then(()=>load());
+}
+
+setInterval(load,2000);
+load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<h2>JASTEB</h2>
+
+<div onclick="pilih('50 RESS',5000)">50 RESS - 5000</div>
+
+<button onclick="beli()">BELI</button>
+
+<div id="status">Pending</div>
+
+<script>
+let pilihan="",harga=0;
+
+function pilih(p,h){
+pilihan=p;harga=h;
+}
+
+function beli(){
+let email = localStorage.getItem("email");
+
+fetch("/order",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({email,layanan:pilihan,harga})
+});
+
+alert("ORDERAN BERHASIL DI BUAT");
+}
+</script>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jasteb</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container fade-in">
+
+<h2>JASTEB 💥</h2>
+
+<div class="card" onclick="pilih(80,3000,this)">3K = 80+ RESS 💥</div>
+<div class="card" onclick="pilih(110,5000,this)">5K = 110+ RESS 💥</div>
+<div class="card" onclick="pilih(155,10000,this)">10K = 155+ RESS 💥</div>
+<div class="card" onclick="pilih(210,20000,this)">20K = 210+ RESS 💥</div>
+<div class="card" onclick="pilih(299,30000,this)">30K = 299+ RESS 💥</div>
+<div class="card" onclick="pilih(500,50000,this)">50K = 500+ RESS 💥</div>
+
+<hr>
+
+<h3>RESS: <span id="ress">-</span></h3>
+<h3>HARGA: <span id="harga">-</span></h3>
+<h3>PAYMENT: <span id="pay">-</span></h3>
+
+<button class="btn" onclick="showPay()">PAYMENT</button>
+
+<!-- PAYMENT BOX -->
+<div id="payBox" style="display:none;">
+  <div class="card" onclick="setPay('QRIS')">QRIS</div>
+  <div class="card" onclick="setPay('DANA')">DANA</div>
+  <div class="card" onclick="setPay('GOPAY')">GOPAY</div>
+</div>
+
+<button class="btn" onclick="beli()">BAYAR</button>
+
+<div id="statusBox" class="card"></div>
+
+</div>
+
+<script>
+let ress=0;
+let harga=0;
+let payment="";
+
+function pilih(r,h,el){
+  ress=r;
+  harga=h;
+
+  document.getElementById("ress").innerText = r + " RESS";
+  document.getElementById("harga").innerText = "Rp."+h;
+
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function showPay(){
+  document.getElementById("payBox").style.display="block";
+}
+
+function setPay(p){
+  payment=p;
+  document.getElementById("pay").innerText=p;
+  document.getElementById("payBox").style.display="none";
+}
+
+function beli(){
+  if(ress==0 || payment==""){
+    alert("Lengkapi dulu!");
+    return;
+  }
+
+  fetch("/order",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      email:localStorage.getItem("email"),
+      layanan:ress+" RESS",
+      harga:harga,
+      payment:payment
+    })
+  });
+
+  document.getElementById("statusBox").innerHTML="⏳ MENUNGGU ADMIN...";
+}
+</script>
+
+</body>
+</html>

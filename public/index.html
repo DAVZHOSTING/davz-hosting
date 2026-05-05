@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="circle"></div>
+  <div class="inner" id="percentText">1%</div>
+</div>
+
+<div class="container fade-in">
+<h2>DAVZJASTEB</h2>
+
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+
+<button class="btn" onclick="login()">Login</button>
+
+<p class="link">
+Belum punya akun? <span onclick="goReg()">Daftar</span>
+</p>
+</div>
+
+<script>
+function login(){
+fetch("/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email:email.value,
+password:pass.value
+})
+}).then(r=>r.json()).then(d=>{
+if(d.msg=="success"){
+localStorage.setItem("email",email.value);
+window.location="home.html";
+}else{
+alert("Login gagal!");
+}
+});
+}
+
+function goReg(){
+window.location="register.html";
+}
+
+// LOADING
+let persen=1;
+let text=document.getElementById("percentText");
+
+let jalan=setInterval(()=>{
+persen+=4;
+
+if(persen>=100){
+persen=100;
+clearInterval(jalan);
+document.getElementById("loading").style.display="none";
+}
+
+text.innerText=persen+"%";
+},50);
+</script>
+
+</body>
+</html>

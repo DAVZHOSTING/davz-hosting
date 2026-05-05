@@ -1,0 +1,57 @@
+{
+  "users": [
+    {
+      "username": "Wel",
+      "email": "Tes",
+      "password": "DAFA"
+    },
+    {
+      "username": "DAVZ",
+      "email": "Well",
+      "password": "DAFA"
+    },
+    {
+      "username": "DAVZ",
+      "email": "Yanto",
+      "password": "DAFA"
+    },
+    {
+      "username": "DAVZ",
+      "email": "DAVZ",
+      "password": "DAVZ"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1777956269756,
+      "email": "Tes",
+      "layanan": "50 RESS",
+      "harga": 5000,
+      "status": "done"
+    },
+    {
+      "id": 1777963050111,
+      "email": "DAVZ",
+      "layanan": "80 RESS",
+      "harga": 3000,
+      "payment": "QRIS",
+      "status": "pending"
+    },
+    {
+      "id": 1777963088572,
+      "email": "DAVZ",
+      "layanan": "80 RESS",
+      "harga": 3000,
+      "payment": "QRIS",
+      "status": "pending"
+    },
+    {
+      "id": 1777963105844,
+      "email": "DAVZ",
+      "layanan": "500 RESS",
+      "harga": 50000,
+      "payment": "DANA",
+      "status": "pending"
+    }
+  ]
+}

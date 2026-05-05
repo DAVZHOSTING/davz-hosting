@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<link rel="stylesheet" href="style.css">
+<script>
+if(!localStorage.getItem("email")){
+window.location="index.html";
+}
+</script>
+</head>
+<body>
+
+<div class="container fade-in">
+<h2>DAVZJASTEB 🚀</h2>
+
+<div class="grid">
+<div class="card" onclick="go('order.html')">JASTEB</div>
+<div class="card vip" onclick="go('vip.html')">JASTEB VIP</div>
+<div class="card full" onclick="go('panel.html')">SEWA PANEL</div>
+</div>
+
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+function go(l){window.location=l;}
+function logout(){
+localStorage.removeItem("email");
+window.location="index.html";
+}
+</script>
+
+</body>
+</html>

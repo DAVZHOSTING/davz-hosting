@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container fade-in">
+
+<h2>REGISTER</h2>
+
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+
+<button class="btn" onclick="reg()">Daftar</button>
+
+<p class="link">
+Sudah punya akun? <span onclick="back()">Login</span>
+</p>
+
+</div>
+
+<script>
+function reg(){
+fetch("/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email:email.value,
+password:pass.value
+})
+}).then(()=>alert("Berhasil daftar!"));
+}
+
+function back(){
+window.location="index.html";
+}
+</script>
+
+</body>
+</html>
